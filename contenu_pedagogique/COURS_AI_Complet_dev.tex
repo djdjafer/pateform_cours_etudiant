@@ -1,0 +1,356 @@
+% ========================================================================
+% DEVELOPED CONTENT - Additional material for COURS_AI_Complet.tex
+% This file contains expanded sections to reach 170+ pages
+% ========================================================================
+
+% ===== CHAPTER 1 EXPANSION =====
+% Current: ~3 pages
+% Target: ~25 pages
+
+\section[placeholder]{Expanded Section 1.1: What is Intelligence?}
+
+\subsection{Detailed Definition of Intelligence}
+
+Intelligence, in the context of artificial systems, encompasses several key capabilities:
+
+\begin{enumerate}
+    \item \textbf{Perception}: The ability to interpret sensory data and transform it into meaningful representations. In AI, this corresponds to computer vision, speech recognition, and sensor processing.
+
+    \item \textbf{Reasoning}: Drawing logical conclusions from given information. This includes deductive reasoning, inductive reasoning, and abductive reasoning.
+
+    \item \textbf{Learning}: The capacity to improve performance through experience. In biological systems, this happens through neural plasticity. In AI, this is implemented through algorithms that update parameters based on data.
+
+    \item \textbf{Problem-solving}: Finding solutions to achieve specific goals. This involves planning, search algorithms, and optimization.
+
+    \item \textbf{Adaptation}: Adjusting behavior to fit new environments or requirements. In ML, this is achieved through online learning and continual adaptation.
+\end{enumerate}
+
+\subsection{Swift's Hierarchy of AI Capabilities}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, every node/.style={draw, rounded corners, fill=mainblue!10, minimum width=2.5cm}]
+\node (level1) at (0,0) {Narrow AI};
+\node[below=of level1, yshift=-1cm] (level2) {General AI};
+\node[below=of level2, yshift=-1cm] (level3) {Superintelligence};
+
+\draw[->] (level1) -- (level2);
+\draw[->] (level2) -- (level3);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Narrow AI} (ANI): Systems that excel at specific tasks (e.g., image classifiers, game-playing agents)
+    \item \textbf{General AI} (AGI): Systems with human-level cognitive abilities across domains
+    \item \textbf{Superintelligence}: Systems that surpass human intelligence in all domains
+\end{itemize}
+
+\subsection{The Turing Test: Historical Perspective}
+
+Alan Turing proposed in 1950 that if a machine can exhibit behavior indistinguishable from a human in conversation, we can consider it intelligent. The test involves:
+
+\begin{enumerate}
+    \item A human judge engages in natural language conversations with both a human and a machine
+    \item If the judge cannot reliably distinguish which is which, the machine passes
+    \item Modern variants include visual and auditory components
+\end{enumerate}
+
+\textbf{Critique:} The test focuses on behavior, not understanding. A system that simulates intelligence effectively might still lack genuine comprehension.
+
+\subsection{History of AI Milestones}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline \rowcolor{mainblue!20} \textbf{Year} & \textbf{Milestone} & \textbf{Impact} \\
+\hline
+1943 & McCulloch-Pitts Neuron & First mathematical model of neural networks \\
+\hline
+1950 & Turing Test & Conceptual foundation for machine intelligence \\
+\hline
+1956 & Dartmouth Conference & Birth of AI as a field (John McCarthy coined the term) \\
+\hline
+1958 & LISP Programming Language & First AI-specific programming language \\
+\hline
+1966 & ELIZA Chatbot & First natural language processing system \\
+\hline
+1972 & MYCIN Expert System & Medical diagnosis using rules \\
+\hline
+1997 & Deep Blue Defeats Kasparov & Computer beats world chess champion \\
+\hline
+2012 & AlexNet (ImageNet) & Deep learning breakthrough \\
+\hline
+2016 & AlphaGo Defeats Lee Sedol & AI beats world Go champion \\
+\hline
+2022 & ChatGPT Launch & Transformers enable conversational AI \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Common AI Myths Debunked}
+
+\begin{warningbox}{Myth 1: AI Will Replace All Jobs}
+While AI automates specific tasks, it creates new roles (AI trainers, ethicists, maintenance specialists). Human-AI collaboration enhances productivity rather than replacing workers entirely.
+\end{warningbox}
+
+\begin{warningbox}{Myth 2: AI Thinks Like Humans}
+Current AI systems use different approaches. Neural networks process information in parallel across many neurons, fundamentally different from biological neural processing.
+\end{warningbox}
+
+\begin{warningbox}{Myth 3: More Data Always Means Better Models}
+Quality matters more than quantity. Smart data curation and feature engineering often yield better results than simply adding more data to complex models.
+\end{warningbox}
+
+\subsection{Case Study: AI in Solar Energy Forecasting}
+
+\textbf{Problem:} Predict daily solar power generation 24 hours in advance with <10\% error.
+
+\textbf{Solution Pipeline:}
+\begin{enumerate}
+    \item \textbf{Data Collection:} Historical solar irradiance, weather forecasts, seasonal patterns
+    \item \textbf{Feature Engineering:} Time-of-day, season, cloud cover, temperature
+    \item \textbf{Model Selection:} LSTM networks capture temporal dependencies
+    \item \textbf{Training:} Use 5 years of historical data, validate on recent months
+    \item \item \textbf{Deployment:} Update predictions every 15 minutes with new weather data
+\end{enumerate}
+
+\textbf{Results:} System achieves MAE of 5.2\% across 20 solar farms in the region.
+
+\newpage
+
+% ===== CHAPTER 2 EXPANSION =====
+% Current: ~4 pages
+% Target: ~25 pages
+
+\section[placeholder]{Expanded Section 2: Mathematics for AI - Linear Algebra Deep Dive}
+
+\subsection{What is Linear Algebra and Why It Matters for AI}
+
+Linear algebra provides the mathematical foundation for representing and manipulating data in AI systems. Every image is a matrix of pixel values, every dataset is a matrix where rows are samples and columns are features, and every neural network transformation is a matrix multiplication.
+
+\subsubsection{The Five Core Concepts}
+
+\begin{itemize}
+    \item \textbf{Scalars}: Single numbers (temperature, distance)
+    \item \textbf{Vectors}: Ordered lists of numbers [x, y, z] representing features
+    \item \textbf{Matrices}: Tables of numbers (images, datasets)
+    \item \textbf{Tensors}: Multi-dimensional arrays (images with RGB channels, video)
+    \item \textbf{Vectors Spaces}: Mathematical spaces where vectors live (R2, R3, etc.)
+\end{itemize}
+
+\subsection{Vector Operations in Detail}
+
+\subsubsection{Vector Addition}
+
+Geometrically, adding vectors combines them tip-to-tail:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,->] (0,0) -- (5,0) node[right] {Feature 1};
+\draw[thick,->] (0,0) -- (0,4) node[above] {Feature 2};
+\draw[thick, ->, mainred] (0,0) -- (3,2) node[midway,above right] {v1};
+\draw[thick, ->, maingreen] (3,2) -- (4,3.5) node[midway,above right] {v2};
+\draw[thick, ->, mainblue, densely dashed] (0,0) -- (4,3.5) node[midway,below right] {v1 + v2};
+\filldraw[mainred] (3,2) circle (2pt);
+\filldraw[maingreen] (4,3.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+Mathematically: $\mathbf{v} + \mathbf{w} = [v_1 + w_1, v_2 + w_2]$
+
+\subsubsection{Vector Scaling}
+
+Multiplying by a scalar stretches or shrinks a vector:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,->] (0,0) -- (6,0) node[right] {Feature 1};
+\draw[thick,->] (0,0) -- (0,4) node[above] {Feature 2};
+\draw[thick, ->, mainred] (0,0) -- (3,2.5) node[midway,above right] {$\mathbf{v}$};
+\draw[thick, ->, mainblue, densely dashed] (0,0) -- (5,4.2) node[midway,above right] {$2\mathbf{v}$};
+\draw[thick, ->, maingreen] (0,0) -- (1.5,1.2) node[midway,above right] {$0.5\mathbf{v}$};
+\end{tikzpicture}
+\end{center}
+
+Mathematically: $c \cdot \mathbf{v} = [c \cdot v_1, c \cdot v_2]$
+
+\subsubsection{Dot Product}
+
+The dot product measures similarity between vectors:
+
+$$\mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{n} a_i b_i = \|\mathbf{a}\| \|\mathbf{b}\| \cos(\theta)$$
+
+\begin{itemize}
+    \item Positive: vectors point in similar directions
+    \item Zero: vectors are perpendicular
+    \item Negative: vectors point in opposite directions
+\end{itemize}
+
+\subsubsection{Cross Product}
+
+In 3D space, the cross product produces a vector perpendicular to both inputs:
+
+$$\mathbf{a} \times \mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}$$
+
+\subsection{Matrix Operations in Depth}
+
+\subsubsection{Matrix Multiplication}
+
+If $A$ is $m \times n$ and $B$ is $n \times p$, then $C = AB$ is $m \times p$:
+
+$$C_{ij} = \sum_{k=1}^{n} A_{ik} B_{kj}$$
+
+\subsubsection{Matrix Transpose}
+
+$$A^T_{ij} = A_{ji}$$
+
+\begin{lstlisting}[caption=Matrix transpose with NumPy, label=lst:transpose]
+import numpy as np
+
+# Create a 2x3 matrix
+A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print("Original matrix A (2x3):")
+print(A)
+
+# Transpose gives a 3x2 matrix
+A_T = A.T
+print("\nTransposed matrix A^T (3x2):")
+print(A_T)
+\end{lstlisting}
+
+\subsubsection{Identity Matrix}
+
+The identity matrix $I$ has 1s on the diagonal and 0s elsewhere. For any matrix $A$:
+
+$$AI = IA = A$$
+
+\subsubsection{Zero Matrix}
+
+A matrix with all zeros. Denoted $\mathbf{0}$.
+
+\subsection{Important Matrix Types}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline \rowcolor{mainblue!20} \textbf{Type} & \textbf{Property} & \textbf{Use in AI} \\
+\hline
+Symmetric & $A = A^T$ & Covariance matrices \\
+\hline
+Orthogonal & $A^T A = I$ & Basis transformations \\
+\hline
+Positive Definite & $x^T A x > 0$ & Distance metrics \\
+\hline
+Sparse & Mostly zeros & Large-scale recommendation systems \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Matrix Decompositions for AI}
+
+\subsubsection{Matrix Factorization}
+
+Decomposing a matrix into simpler components helps compress data and find patterns.
+
+\begin{lstlisting}[caption=Matrix factorization example, label=lst:mf]
+import numpy as np
+from sklearn.decomposition import NMF
+
+# Rating matrix (users x movies)
+ratings = np.array([
+    [5, 3, 0, 1],
+    [4, 0, 0, 1],
+    [1, 1, 0, 5],
+    [1, 0, 0, 4]
+])
+
+# Non-negative Matrix Factorization
+model = NMF(n_components=2, random_state=42)
+W = model.fit_transform(ratings)  # User features
+H = model.components_             # Movie features
+
+print("User features W:")
+print(W)
+print("\nMovie features H:")
+print(H)
+\end{lstlisting}
+
+\subsection{Key Points for This Section}
+\begin{itemize}
+    \item Vectors represent data points; matrices represent datasets
+    \item Dot products measure similarity between feature vectors
+    \item Matrix multiplication is the core operation in neural networks
+    \item Transposes swap rows and columns; useful for reshaping data
+    \item Factorization helps find latent features in data
+\end{itemize}
+
+\subsection{Self-Assessment Quiz}
+\begin{enumerate}
+    \item What is the difference between a vector and a matrix?
+    \item Compute the dot product of [1, 2, 3] and [4, 5, 6].
+    \item What does the transpose operator do to a matrix?
+    \item In neural networks, where does matrix multiplication occur?
+\end{enumerate}
+
+\subsection{Exercises}
+\begin{enumerate}
+    \item Implement vector addition and dot product from scratch
+    \item Create two 3x3 matrices and multiply them manually
+    \item Use NumPy to verify matrix multiplication dimensions
+    \item Explore how matrix multiplication relates to feature combinations
+\end{enumerate}
+
+\newpage
+
+% ===== PLACEHOLDER SECTION FOR DETAILED PROBABILITY =====
+% This would be expanded with detailed probability theory
+
+\section[placeholder]{Expanded Section 3: Probability for AI - Detailed Coverage}
+
+\subsection{Probability Axioms}
+
+The foundation of probability theory rests on Kolmogorov's three axioms:
+
+\begin{enumerate}
+    \item $P(A) \geq 0$ for any event $A$
+    \item $P(\Omega) = 1$ where $\Omega$ is the sample space
+    \item $P(A_1 \cup A_2 \cup \ldots) = \sum_{i=1}^{\infty} P(A_i)$ for disjoint events
+\end{enumerate}
+
+\subsection{Bayes' Theorem in Depth}
+
+Bayes' theorem allows us to update beliefs when new evidence arrives:
+
+$$P(A|B) = \frac{P(B|A) P(A)}{P(B)}$$
+
+Where:
+\begin{itemize}
+    \item $P(A|B)$ is the posterior: probability of A given B
+    \item $P(B|A)$ is the likelihood: probability of observing B given A
+    \item $P(A)$ is the prior: initial belief about A
+    \item $P(B)$ is the marginal likelihood
+\end{itemize}
+
+\subsubsection{Bayes' Theorem Example: Medical Diagnosis}
+
+A rare disease affects 1\% of the population. A test is 99\% accurate (positive when diseased, negative when healthy). If a person tests positive, what's the probability they have the disease?
+
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (3cm);
+\node at (0,0) {Population};
+\draw[thick, fill=mainred!20] (-2.5,-2) -- (2.5,-2) -- (2.5,-0.5) -- (-2.5,-0.5);
+\node at (0,-1.2) {1\% diseased};
+\draw[thick, fill=mainblue!20] (-2.5,-0.5) -- (2.5,-0.5) -- (2.5,-1) -- (-2.5,-1);
+\node at (0,-0.8) {99\% healthy};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Solution:}
+\begin{align*}
+P(\text{Disease}|\text{Positive}) &= \frac{P(\text{Positive}|\text{Disease}) P(\text{Disease})}{P(\text{Positive})} \\
+&= \frac{0.99 \times 0.01}{0.99 \times 0.01 + 0.01 \times 0.99} \\
+&= \frac{0.0099}{0.0198} \approx 0.5 \text{ (50\%)}
+\end{align*}
+
+This counterintuitive result shows why we need sufficient positive tests!
+
+\newpage
