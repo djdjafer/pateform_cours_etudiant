@@ -31,6 +31,7 @@ const QcmAnswer: React.FC = () => {
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<QCMResult | null>(null)
   const [error, setError] = useState('')
+  const [alreadyAnswered, setAlreadyAnswered] = useState(false)
 
   useEffect(() => {
     const fetchQcm = async () => {
@@ -58,9 +59,14 @@ const QcmAnswer: React.FC = () => {
       })
       setResult(response.data)
     } catch (err: any) {
-      setError(
-        err.response?.data?.detail || 'Unable to submit answer'
-      )
+      if (err.response?.status === 409) {
+        setAlreadyAnswered(true)
+        setError("Vous avez déjà répondu à ce QCM")
+      } else {
+        setError(
+          err.response?.data?.detail || 'Unable to submit answer'
+        )
+      }
     } finally {
       setSubmitting(false)
     }
@@ -69,6 +75,27 @@ const QcmAnswer: React.FC = () => {
   if (!qcm) {
     if (error) return <div className="error">{error}</div>
     return <div className="small">Loading QCM...</div>
+  }
+
+  if (alreadyAnswered) {
+    return (
+      <div className="page qcm-answer-page">
+        <div className="container">
+          <h1>Answer the QCM</h1>
+          <div className="qcm-card">
+            <div className="qcm-info">
+              <h3>{qcm.libelle_question}</h3>
+              <span className="badge">{qcm.niveau_difficulte}</span>
+              <span className="badge badge-done">Answered</span>
+            </div>
+            <div className="error">Vous avez déjà répondu à ce QCM</div>
+            <button className="btn btn-primary" onClick={() => navigate('/dashboard')}>
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   if (result) {

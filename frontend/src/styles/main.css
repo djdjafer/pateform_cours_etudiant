@@ -519,6 +519,68 @@ a:hover {
   gap: 0.5rem;
 }
 
+/* Dashboard chapter progress */
+.chapter-progress {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.chapter-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+.chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.chapter-group-title {
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.chapter-group {
+  margin-bottom: 2rem;
+}
+
+.progress-bar {
+  background: var(--bg-light);
+  border-radius: 12px;
+  height: 12px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  background: var(--mainblue);
+  height: 100%;
+  border-radius: 12px;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.badge-done {
+  background: var(--mainblue);
+  color: var(--white);
+}
+
 /* Admin panel */
 .admin-page h1 {
   margin-bottom: 0.5rem;

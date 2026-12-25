@@ -1,4 +1,13 @@
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.sql import func
 
 from app.database import Base
@@ -16,3 +25,8 @@ class Result(Base):
     date_reponse = Column(DateTime(timezone=True), server_default=func.now())
     reponse_etudiant = Column(String, nullable=False)  # "A", "B", "C", or "D"
     est_correct = Column(Boolean, default=False)
+
+    __table_args__ = (
+        # Un étudiant ne peut répondre qu'une fois à un même QCM
+        UniqueConstraint("utilisateur_id", "qcm_id", name="uq_result_user_qcm"),
+    )

@@ -56,6 +56,19 @@ def submit_qcm(
             detail="QCM non trouvé",
         )
 
+    # Un étudiant ne peut répondre qu'une fois à un même QCM
+    existing_result = (
+        db.query(Result)
+        .filter(Result.utilisateur_id == current_user.id)
+        .filter(Result.qcm_id == qcm_id)
+        .first()
+    )
+    if existing_result:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Ce QCM a déjà été répondu",
+        )
+
     est_correct = response_in.reponse_etudiant == qcm.bonne_reponse
     score = 1.0 if est_correct else 0.0
 
