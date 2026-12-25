@@ -31,7 +31,7 @@ const Home: React.FC = () => {
           </div>
           <div className="hero-image">
             <img
-              src="/logo_univ.png"
+              src="/logo_univ.jpeg"
               alt="University logo"
               className="hero-logo"
             />
