@@ -5,22 +5,32 @@ from app.config import settings
 
 
 def send_email(to_email: str, subject: str, body: str) -> bool:
-    """Send an email via SMTP. Returns True on success, False otherwise."""
-    try:
-        msg = EmailMessage()
-        msg["From"] = settings.SMTP_USER
-        msg["To"] = to_email
-        msg["Subject"] = subject
-        msg.set_content(body)
+    """Send an email via SMTP. Returns True on success, False otherwise.
 
-        with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT) as server:
+    In development mode without SMTP credentials, the message is only
+    simulated (printed) so that registration/validation never blocks
+    waiting for an SMTP server that may not be running.
+    """
+    msg = EmailMessage()
+    msg["From"] = settings.SMTP_USER
+    msg["To"] = to_email
+    msg["Subject"] = subject
+    msg.set_content(body)
+
+    if settings.DEBUG and not settings.SMTP_USER:
+        print(f"[SIMULATED EMAIL] To: {to_email}\nSubject: {subject}\nBody: {body}\n")
+        return True
+
+    try:
+        with smtplib.SMTP(
+            settings.SMTP_HOST, settings.SMTP_PORT, timeout=10
+        ) as server:
             server.starttls()
             if settings.SMTP_USER and settings.SMTP_PASSWORD:
                 server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
             server.send_message(msg)
         return True
     except Exception:
-        # In development mode, display the error but do not block
         if settings.DEBUG:
             print(f"[SIMULATED EMAIL] To: {to_email}\nSubject: {subject}\nBody: {body}\n")
         return False
