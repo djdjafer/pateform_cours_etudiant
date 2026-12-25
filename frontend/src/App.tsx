@@ -8,6 +8,7 @@ import QcmAnswer from './pages/QcmAnswer'
 import Results from './pages/Results'
 import CourseList from './pages/CourseList'
 import CourseViewer from './pages/CourseViewer'
+import MLVisualizer from './pages/MLVisualizer'
 import Header from './components/Header'
 
 // Vérifie si un token JWT est présent dans le localStorage
@@ -78,6 +79,12 @@ function App() {
           path="/courses/:id"
           element={
             <PrivateRoute element={<CourseViewer />} />
+          }
+        />
+        <Route
+          path="/ml"
+          element={
+            <PrivateRoute element={<MLVisualizer />} />
           }
         />
       </Routes>

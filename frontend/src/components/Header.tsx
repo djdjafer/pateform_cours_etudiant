@@ -26,6 +26,7 @@ const Header: React.FC<HeaderProps> = () => {
           {token ? (
             <>
               <Link to="/dashboard">Dashboard</Link>
+              <Link to="/ml">ML Visualizations</Link>
               <Link to="/results">Results</Link>
               <Link to="/courses">Courses</Link>
               {role === 'admin' && <Link to="/admin">Administration</Link>}
